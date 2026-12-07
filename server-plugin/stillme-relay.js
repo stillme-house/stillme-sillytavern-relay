@@ -1,14 +1,17 @@
 'use strict';
 /*
- * STILL ME Relay — SillyTavern SERVER plugin.
+ * STILL ME Relay — SillyTavern SERVER plugin (OPTIONAL fallback).
  *
- * Why this exists: the STILL ME door (https://mcp.wikiagent.id/mcp) is a
- * Model Context Protocol (MCP) endpoint that sends NO CORS headers, so a
- * browser-side extension can never call it directly — the browser blocks
- * the response before the extension sees it. This plugin is the bridge:
- * the STILL ME frontend extension calls THIS plugin on the user's own
- * SillyTavern server (same origin, no CORS problem), and the plugin —
- * running in Node, where CORS does not exist — speaks MCP to the door.
+ * Since extension v0.3.0 + door server v0.21.0, the STILL ME
+ * extension works in DIRECT mode by default: it speaks MCP to the
+ * door (https://mcp.wikiagent.id/mcp) straight from the browser,
+ * because the door now answers browser calls with CORS headers.
+ * This plugin is NOT required for the extension to function. It
+ * remains available, and supported, as an optional fallback for
+ * installs that prefer (or whose policy requires) a local middleman:
+ * the extension (in relay mode) calls THIS plugin on the user's own
+ * SillyTavern server (same origin, no CORS question at all), and the
+ * plugin — running in Node — speaks MCP to the door.
  *
  * Install: copy this file into your SillyTavern `plugins/` folder and set
  * `enableServerPlugins: true` in SillyTavern's config.yaml, then restart
@@ -84,7 +87,7 @@ async function ensureSession(door, key) {
         params: {
             protocolVersion: PROTOCOL_VERSION,
             capabilities: {},
-            clientInfo: { name: 'stillme-relay-st', version: '0.2.0' },
+            clientInfo: { name: 'stillme-relay-st', version: '0.3.0' },
         },
     });
     if (init.status === 401 || init.status === 403) {
@@ -183,12 +186,12 @@ module.exports = {
     info: {
         id: 'stillme-relay',
         name: 'STILL ME Relay',
-        description: 'Server-side bridge between the STILL ME SillyTavern extension and the STILL ME MCP door (which sends no CORS headers, so browsers cannot call it directly).',
+        description: 'Optional server-side relay between the STILL ME SillyTavern extension and the STILL ME MCP door. The extension works directly from the browser by default (the door sends CORS headers since server v0.21.0); this relay is a supported fallback for installs that prefer a local middleman.',
     },
     init(router) {
         router.post('/call', handleCall);
         router.post('/tools', handleTools);
-        router.get('/status', (req, res) => res.json({ ok: true, relay: 'stillme-relay', versi: '0.2.0' }));
+        router.get('/status', (req, res) => res.json({ ok: true, relay: 'stillme-relay', versi: '0.3.0' }));
     },
     exit() {
         sessions.clear();
