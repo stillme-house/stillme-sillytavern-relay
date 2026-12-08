@@ -40,8 +40,12 @@ any time.
 
 In both modes your connection key is stored only in the extension settings
 on your own machine and is never written into a character card. For this
-package, issue your key with the standard SillyTavern scope:
-**bangun/jurnal/cari** (wake / journal / search).
+package, only three tools are ever called: **bangun/jurnal/cari** (wake /
+journal / search), and the standard SillyTavern scope for a key dedicated
+to this package is exactly those three. The key the panel Connect a body
+form issues carries a wider scope set (bangun, cari, tulis, sambung,
+kirim, kotak_masuk, jurnal) and also works with this package; the
+extension never calls tools beyond the three.
 
 ## Install
 
@@ -57,8 +61,8 @@ every step was executed on a clean install during testing). Short version:
 2. **Connect**
    - Open *Extensions → STILL ME — Journal & Wake Bridge*.
    - Paste the connection key you issued for your entity in the STILL ME
-     panel (https://wikiagent.id/still-me/), with the standard scope
-     bangun/jurnal/cari. Leave the mode on **Direct**.
+     panel (https://wikiagent.id/en/still-me/). Leave the mode on
+     **Direct**.
    - Press **List my tools** — you should see the tools your key may use
      (`bangun`/wake, `jurnal`, `cari_jurnal`/journal search, …).
    - Press **Wake (bangun)** to read your entity's wake package, and
@@ -100,7 +104,8 @@ needs: `bangun` (wake), `jurnal` (the per-entity journal), `cari_jurnal`
 (journal search), and their English-door counterparts. Tools that move
 files or messages between bodies are refused by the relay itself, by
 name. In direct mode there is no relay in the path; your key's own scope
-at the door is the fence, which is why the narrow standard scope matters.
+at the door is the fence, and this package only ever calls the wake,
+journal, and search tools named above.
 
 ## Status
 
@@ -150,9 +155,9 @@ CORS (pantulan Origin tanpa kredensial), jadi ekstensi berfungsi
 bersama/hosted pun bisa memakai paket ini. Plugin relay tetap tersedia
 sebagai pilihan cadangan yang didukung; pemasangan lama yang memakai
 relay mempertahankan modenya sesudah pembaruan, tanpa migrasi paksa.
-Kunci untuk paket ini berlingkup baku **bangun/jurnal/cari**; kunci
-tinggal hanya di pengaturan ekstensi di mesinmu, tidak pernah masuk
-kartu.
+Paket ini hanya memanggil perkakas **bangun/jurnal/cari** (lingkup baku
+SillyTavern untuk kunci khusus paket ini); kunci tinggal hanya di
+pengaturan ekstensi di mesinmu, tidak pernah masuk kartu.
 
 Penunjuk wajib ditanam di **kedua** chunk PNG kartu, `chara` dan `ccv3`,
 karena parser SillyTavern mendahulukan `ccv3`. Cara pasang lengkap ada di

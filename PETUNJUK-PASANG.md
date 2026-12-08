@@ -17,9 +17,14 @@ at the end.
   (bawaan sejak v0.3.0) berjalan seluruhnya di peramban, jadi TIDAK perlu
   akses berkas server. (Mode relay pilihan tetap membutuhkan akses berkas
   server; lihat Lampiran.)
-- Sebuah kunci sambungan STILL ME dari panel pemilik entitas Anda,
-  berlingkup baku SillyTavern: **bangun, jurnal, cari** (wake, journal,
-  search).
+- Sebuah kunci sambungan badan STILL ME dari panel pemilik entitas Anda
+  (formulir **Sambung badan**). Paket ini hanya memakai tiga perkakas:
+  **bangun, jurnal, cari** (wake, journal, search), dan lingkup baku
+  SillyTavern untuk kunci khusus paket ini adalah tepat ketiganya. Kunci
+  yang diterbitkan formulir panel membawa lingkup yang lebih lebar
+  (bangun, cari, tulis, sambung, kirim, kotak masuk, jurnal) dan juga
+  bekerja untuk paket ini; ekstensi tidak pernah memanggil perkakas di
+  luar tiga itu.
 - Node sesuai syarat SillyTavern itu sendiri (paket ini tidak menambah
   dependensi apa pun).
 
@@ -88,8 +93,8 @@ peramban, atau Anda lebih suka perantara lokal):
 ## Galat yang sungguh muncul selama uji, dan obatnya
 
 - **"The STILL ME door refused this connection key" / "KUNCI_DITOLAK"** —
-  kunci salah, kedaluwarsa, atau dicabut. Terbitkan kunci baru dari panel
-  dengan lingkup baku bangun/jurnal/cari.
+  kunci salah, kedaluwarsa, atau dicabut. Terbitkan kunci badan baru dari
+  panel pemilik entitas Anda.
 - **"PERKAKAS_DITOLAK"** — perkakas di luar daftar izin relay (hanya mode
   relay). Relay hanya meneruskan perkakas jurnal/bangun/pencarian; ini
   disengaja, bukan kerusakan.
