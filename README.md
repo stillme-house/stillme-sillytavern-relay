@@ -47,6 +47,10 @@ form issues carries a wider scope set (bangun, cari, tulis, sambung,
 kirim, kotak_masuk, jurnal) and also works with this package; the
 extension never calls tools beyond the three.
 
+## See it before you install
+
+STILL ME keeps a character's journal and memory on a hosted server, so try the memory itself first — no account, no email: [60-Second Memory Test](https://wikiagent.id/en/still-me/memory-test/). Five questions, one phrase, close the page, come back and your words return exactly. If the test convinces you, the phrase imports into a free entity.
+
 ## Install
 
 The full step-by-step guide, including the errors that actually occur and
